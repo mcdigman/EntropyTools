@@ -67,6 +67,7 @@ repos:
       - numba
       - pytest
       - scipy
+      - matplotlib
 
 - repo: https://github.com/zizmorcore/zizmor-pre-commit
   rev: v1.31.1

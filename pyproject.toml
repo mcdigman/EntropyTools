@@ -33,6 +33,11 @@ classifiers = [
     "Typing :: Typed",
 ]
 
+[project.optional-dependencies]
+demos = [
+    "matplotlib",
+]
+
 [build-system]
 requires = ["setuptools>=77.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
@@ -60,7 +65,16 @@ project-excludes = []
 preset="strict"
 
 [[tool.pyrefly.sub-config]]
-matches = "tests/**" # Adjust to your test directory or "**/test_*.py"
+matches = "tests/**"
+
+[tool.pyrefly.sub-config.errors]
+unannotated-parameter = "ignore"
+unannotated-return = "ignore"
+unannotated-attribute = "ignore"
+implicit-any = "ignore"
+
+[[tool.pyrefly.sub-config]]
+matches = "demos/**"
 
 [tool.pyrefly.sub-config.errors]
 unannotated-parameter = "ignore"
